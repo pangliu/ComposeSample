@@ -200,6 +200,7 @@ private fun TransferResultContent(
                     SimpleDateFormat("yyyy/M/d HH:mm", Locale.getDefault()).format(Date(result.timestampMillis))
                 }
                 // 猴子裝飾（Neon 成功時才有）疊在日期文字右側，zIndex 讓它蓋在下方收款卡片之上
+                
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
