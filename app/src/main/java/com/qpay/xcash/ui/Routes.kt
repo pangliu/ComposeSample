@@ -29,6 +29,7 @@ object Routes {
     const val CASH_IN = "cash_in"
     const val PAYMENT_METHOD = "payment_method"
     const val CASH_IN_RESULT = "cash_in_result"
+    const val MEMBER_CENTER = "member_center"
 
     // Transfer sub-pages
     const val GENERAL_TRANSFER = "general_transfer?countryCode={countryCode}&phoneNumber={phoneNumber}"

@@ -44,6 +44,7 @@ import com.qpay.xcash.ui.home.update_log.UpdateLogScreen
 import com.qpay.xcash.ui.home.update_log.UpdateLogViewModel
 import com.qpay.xcash.ui.login.LoginScreen
 import com.qpay.xcash.ui.login.LoginViewModel
+import com.qpay.xcash.ui.membercenter.MemberCenterScreen
 import com.qpay.xcash.ui.main.MainScreen
 import com.qpay.xcash.ui.home.setting.SettingScreen
 import com.qpay.xcash.ui.profile.edit.ProfileEditScreen
@@ -138,6 +139,7 @@ fun AppNavigation(
                         Routes.CASH_IN_RESULT -> slideOutHorizontally { -it }
                         Routes.GENERAL_TRANSFER -> slideOutHorizontally { -it }
                         Routes.WALLET_TRANSFER -> slideOutHorizontally { -it }
+                        Routes.MEMBER_CENTER -> slideOutHorizontally { -it }
                         else -> null
                     }
                 },
@@ -163,6 +165,7 @@ fun AppNavigation(
                         Routes.CASH_IN_RESULT -> slideInHorizontally { -it }
                         Routes.GENERAL_TRANSFER -> slideInHorizontally { -it }
                         Routes.WALLET_TRANSFER -> slideInHorizontally { -it }
+                        Routes.MEMBER_CENTER -> slideInHorizontally { -it }
                         else -> null
                     }
                 }
@@ -350,6 +353,14 @@ fun AppNavigation(
                     onBack = { navController.popBackStack() },
                     onNavigate = { navController.navigate(it) }
                 )
+            }
+
+            composable(
+                route = Routes.MEMBER_CENTER,
+                enterTransition = { slideInHorizontally { it } },
+                popExitTransition = { slideOutHorizontally { it } }
+            ) {
+                MemberCenterScreen(onBack = { navController.popBackStack() })
             }
 
             composable(

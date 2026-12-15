@@ -71,6 +71,7 @@ data class AppColors(
     val selectFriendDialog: SelectFriendDialogColors,
     val transferResult: TransferResultColors,
     val transferChannel: TransferChannelColors,
+    val memberCenter: MemberCenterColors,
 )
 
 val NeonColors = AppColors(
@@ -131,6 +132,7 @@ val NeonColors = AppColors(
     selectFriendDialog = NeonSelectFriendDialogColors,
     transferResult = NeonTransferResultColors,
     transferChannel = NeonTransferChannelColors,
+    memberCenter = NeonMemberCenterColors,
 )
 
 val BlackGoldColors = AppColors(
@@ -195,4 +197,5 @@ val BlackGoldColors = AppColors(
     selectFriendDialog = BlackGoldSelectFriendDialogColors,
     transferResult = BlackGoldTransferResultColors,
     transferChannel = BlackGoldTransferChannelColors,
+    memberCenter = BlackGoldMemberCenterColors,
 )

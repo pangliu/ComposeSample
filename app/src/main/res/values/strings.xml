@@ -689,4 +689,46 @@
     <string name="error_network_fetch">無法取得資料：網路異常</string>
     <string name="error_login">登入異常，請檢查網路</string>
     <string name="error_network">網路異常</string>
+
+    <!-- MemberCenterScreen -->
+    <string name="member_center_title">Member Center</string>
+    <string name="member_center_tier_basic">Basic</string>
+    <string name="member_center_tier_silver">Silver</string>
+    <string name="member_center_tier_gold">Gold</string>
+    <string name="member_center_tier_platinum">Platinum</string>
+    <string name="member_center_tier_elite">Elite</string>
+    <string name="member_center_member_title">%s Member</string>
+    <string name="member_center_member_id">XC ID-%s</string>
+    <string name="member_center_locked">Locked</string>
+    <string name="member_center_tier_not_reached">Tier not reached</string>
+    <string name="member_center_tier_progress_empty">—</string>
+    <string name="member_center_preview_only">Preview only</string>
+    <string name="member_center_xp_details">XP Details</string>
+    <string name="member_center_avatar_desc">Member avatar</string>
+    <string name="member_center_stat_coupons">Coupons</string>
+    <string name="member_center_stat_vouchers">Vouchers</string>
+    <string name="member_center_stat_e_tickets">E-Tickets</string>
+    <string name="member_center_my_points">My Points</string>
+    <string name="member_center_x_coins_amount">%s X-Coins</string>
+    <string name="member_center_x_coins_expire">%1$s X-Coins expire on %2$s</string>
+    <string name="member_center_x_cash_store">X-Cash Store</string>
+    <string name="member_center_earn_x_coins">Earn X-Coins</string>
+    <string name="member_center_daily_check_in">Daily Check-in</string>
+    <string name="member_center_go_to_check_in">Go to Check-in</string>
+    <string name="member_center_rewards_title">%s rewards</string>
+    <string name="member_center_more">More</string>
+    <string name="member_center_reward_cash_voucher">Cash Voucher</string>
+    <string name="member_center_reward_x_coins">X-Coins</string>
+    <string name="member_center_reward_vip_deals">VIP Deals</string>
+    <string name="member_center_reward_zero_fees">Zero Fees</string>
+    <string name="member_center_upgrade_mission">Upgrade Mission</string>
+    <string name="member_center_upgrade_mission_subtitle">Earn XP through quests to unlock %s</string>
+    <string name="member_center_missions_completed">%1$d/%2$d Completed</string>
+    <string name="member_center_mission_link_bank">Link Bank Account</string>
+    <string name="member_center_mission_first_transfer">Make Your First Transfer</string>
+    <string name="member_center_mission_first_cash_in">Make Your First Cash In</string>
+    <string name="member_center_mission_invite_friend">Invite 1 Friend</string>
+    <string name="member_center_mission_not_started">Not started</string>
+    <string name="member_center_mission_in_progress">In progress</string>
+    <string name="member_center_mission_done">Completed</string>
 </resources>

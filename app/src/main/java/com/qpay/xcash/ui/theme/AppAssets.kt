@@ -69,6 +69,7 @@ data class AppAssets(
     @DrawableRes val securityAvatar: Int,        // SecurityCenterScreen IdentityCard 頭像（女）
     @DrawableRes val profileEditBanner: Int,     // ProfileEditScreen 頂部 PromoBanner 背景圖
     @DrawableRes val confirmTransferAccountIcon: Int, // ConfirmTransferScreen 帳戶卡片方塊 icon
+    val memberCenter: MemberCenterAssets,        // MemberCenterScreen 全部圖示（見 MemberCenterAssets.kt）
 )
 
 val NeonAssets = AppAssets(
@@ -135,6 +136,7 @@ val NeonAssets = AppAssets(
     securityAvatar = R.drawable.ic_girl,
     profileEditBanner = R.drawable.bg_profile_edit_top,
     confirmTransferAccountIcon = R.drawable.ic_xcash_logo,
+    memberCenter = NeonMemberCenterAssets,
 )
 
 val BlackGoldAssets = AppAssets(
@@ -201,6 +203,7 @@ val BlackGoldAssets = AppAssets(
     securityAvatar = R.drawable.ic_friend_female_black_gold,    // TODO: 替換為 ic_girl_black_gold（資源尚未加入 res/drawable）
     profileEditBanner = R.drawable.bg_profile_edit_top_black_gold,    // TODO: 替換為 bg_profile_edit_top_black_gold（資源尚未加入）
     confirmTransferAccountIcon = R.drawable.ic_xcash_logo_black_gold,
+    memberCenter = BlackGoldMemberCenterAssets,
 )
 
 val LocalAppAssets = staticCompositionLocalOf { NeonAssets }
