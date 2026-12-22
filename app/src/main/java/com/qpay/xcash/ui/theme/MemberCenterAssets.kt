@@ -2,6 +2,7 @@ package com.qpay.xcash.ui.theme
 
 import androidx.annotation.DrawableRes
 import com.qpay.xcash.R
+import com.qpay.xcash.ui.membercenter.MemberTier
 
 // ui/membercenter/ MemberCenterScreen 專屬圖示
 //
@@ -30,6 +31,14 @@ data class MemberCenterAssets(
     @DrawableRes val missionCashInIcon: Int,     // 升級任務：Make Your First Cash In
     @DrawableRes val missionInviteIcon: Int,     // 升級任務：Invite 1 Friend
 )
+
+fun MemberCenterAssets.cardBackgroundFor(tier: MemberTier): Int? = when (tier) {
+    MemberTier.BASIC -> cardBackgroundBasic
+    MemberTier.SILVER -> cardBackgroundSilver
+    MemberTier.GOLD -> cardBackgroundGold
+    MemberTier.PLATINUM -> cardBackgroundPlatinum
+    MemberTier.ELITE -> cardBackgroundElite
+}
 
 val NeonMemberCenterAssets = MemberCenterAssets(
     memberAvatar = R.drawable.ic_girl,                       // TODO: 替換為正式會員頭像（資源尚未加入 res/drawable）

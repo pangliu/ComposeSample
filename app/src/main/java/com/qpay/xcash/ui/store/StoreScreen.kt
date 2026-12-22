@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.qpay.xcash.R
+import com.qpay.xcash.ui.Routes
 import com.qpay.xcash.ui.components.SubPageTopBar
 import com.qpay.xcash.ui.store.components.CouponGridSection
 import com.qpay.xcash.ui.store.components.ETicketListSection
@@ -41,6 +42,7 @@ import com.qpay.xcash.ui.theme.NeonColors
 fun StoreScreen(
     viewModel: StoreViewModel = hiltViewModel(),
     onBack: () -> Unit = {},
+    onNavigate: (String) -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -48,15 +50,17 @@ fun StoreScreen(
         uiState = uiState,
         onBack = onBack,
         onCategorySelected = viewModel::selectCategory,
+        onPointsHistoryClick = { onNavigate(Routes.POINT_HISTORY) },
     )
 }
 
-// TODO: 各按鈕（Points History / Terms / Redeem / Preview / Claim / View / Free Spin / More）目標頁面與 API 尚未規劃，暫不處理點擊
+// TODO: 各按鈕（Terms / Redeem / Preview / Claim / View / Free Spin / More）目標頁面與 API 尚未規劃，暫不處理點擊
 @Composable
 private fun StoreContent(
     uiState: StoreUiState = StoreUiState(),
     onBack: () -> Unit = {},
     onCategorySelected: (StoreCategory) -> Unit = {},
+    onPointsHistoryClick: () -> Unit = {},
 ) {
     val colors = LocalAppColors.current
     val assets = LocalAppAssets.current.store
@@ -87,7 +91,8 @@ private fun StoreContent(
                     totalCoins = uiState.totalCoins,
                     monthlyCoins = uiState.monthlyCoins,
                     monthlyExpireDate = uiState.monthlyExpireDate,
-                    regularCoins = uiState.regularCoins
+                    regularCoins = uiState.regularCoins,
+                    onPointsHistoryClick = onPointsHistoryClick
                 )
 
                 Spacer(Modifier.height(14.dp))

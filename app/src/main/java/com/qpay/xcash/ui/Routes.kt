@@ -31,6 +31,8 @@ object Routes {
     const val CASH_IN_RESULT = "cash_in_result"
     const val MEMBER_CENTER = "member_center"
     const val STORE = "store"
+    const val POINT_HISTORY = "point_history"
+    const val REWARDS = "rewards"
 
     // Transfer sub-pages
     const val GENERAL_TRANSFER = "general_transfer?countryCode={countryCode}&phoneNumber={phoneNumber}"

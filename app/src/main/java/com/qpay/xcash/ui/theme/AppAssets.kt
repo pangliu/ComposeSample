@@ -71,6 +71,8 @@ data class AppAssets(
     @DrawableRes val confirmTransferAccountIcon: Int, // ConfirmTransferScreen 帳戶卡片方塊 icon
     val memberCenter: MemberCenterAssets,        // MemberCenterScreen 全部圖示（見 MemberCenterAssets.kt）
     val store: StoreAssets,                      // StoreScreen 全部圖示 / 圖片（見 StoreAssets.kt）
+    val rewards: RewardsAssets,                  // RewardsScreen 圖示（見 RewardsAssets.kt）
+    val pointHistory: PointHistoryAssets,        // PointHistoryScreen 圖示（見 PointHistoryAssets.kt）
 )
 
 val NeonAssets = AppAssets(
@@ -139,6 +141,8 @@ val NeonAssets = AppAssets(
     confirmTransferAccountIcon = R.drawable.ic_xcash_logo,
     memberCenter = NeonMemberCenterAssets,
     store = NeonStoreAssets,
+    rewards = NeonRewardsAssets,
+    pointHistory = NeonPointHistoryAssets,
 )
 
 val BlackGoldAssets = AppAssets(
@@ -207,6 +211,8 @@ val BlackGoldAssets = AppAssets(
     confirmTransferAccountIcon = R.drawable.ic_xcash_logo_black_gold,
     memberCenter = BlackGoldMemberCenterAssets,
     store = BlackGoldStoreAssets,
+    rewards = BlackGoldRewardsAssets,
+    pointHistory = BlackGoldPointHistoryAssets,
 )
 
 val LocalAppAssets = staticCompositionLocalOf { NeonAssets }

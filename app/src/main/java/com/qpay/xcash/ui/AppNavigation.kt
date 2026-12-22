@@ -46,6 +46,8 @@ import com.qpay.xcash.ui.login.LoginScreen
 import com.qpay.xcash.ui.login.LoginViewModel
 import com.qpay.xcash.ui.membercenter.MemberCenterScreen
 import com.qpay.xcash.ui.store.StoreScreen
+import com.qpay.xcash.ui.store.pointhistory.PointHistoryScreen
+import com.qpay.xcash.ui.rewards.RewardsScreen
 import com.qpay.xcash.ui.main.MainScreen
 import com.qpay.xcash.ui.home.setting.SettingScreen
 import com.qpay.xcash.ui.profile.edit.ProfileEditScreen
@@ -142,6 +144,7 @@ fun AppNavigation(
                         Routes.WALLET_TRANSFER -> slideOutHorizontally { -it }
                         Routes.MEMBER_CENTER -> slideOutHorizontally { -it }
                         Routes.STORE -> slideOutHorizontally { -it }
+                        Routes.REWARDS -> slideOutHorizontally { -it }
                         else -> null
                     }
                 },
@@ -169,6 +172,7 @@ fun AppNavigation(
                         Routes.WALLET_TRANSFER -> slideInHorizontally { -it }
                         Routes.MEMBER_CENTER -> slideInHorizontally { -it }
                         Routes.STORE -> slideInHorizontally { -it }
+                        Routes.REWARDS -> slideInHorizontally { -it }
                         else -> null
                     }
                 }
@@ -374,9 +378,30 @@ fun AppNavigation(
             composable(
                 route = Routes.STORE,
                 enterTransition = { slideInHorizontally { it } },
+                popExitTransition = { slideOutHorizontally { it } },
+                exitTransition = { slideOutHorizontally { -it } },
+                popEnterTransition = { slideInHorizontally { -it } }
+            ) {
+                StoreScreen(
+                    onBack = { navController.popBackStack() },
+                    onNavigate = { navController.navigate(it) }
+                )
+            }
+
+            composable(
+                route = Routes.POINT_HISTORY,
+                enterTransition = { slideInHorizontally { it } },
                 popExitTransition = { slideOutHorizontally { it } }
             ) {
-                StoreScreen(onBack = { navController.popBackStack() })
+                PointHistoryScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(
+                route = Routes.REWARDS,
+                enterTransition = { slideInHorizontally { it } },
+                popExitTransition = { slideOutHorizontally { it } }
+            ) {
+                RewardsScreen(onBack = { navController.popBackStack() })
             }
 
             composable(

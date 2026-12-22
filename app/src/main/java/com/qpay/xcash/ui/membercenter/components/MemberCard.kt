@@ -45,6 +45,7 @@ import com.qpay.xcash.ui.theme.LocalAppAssets
 import com.qpay.xcash.ui.theme.LocalAppColors
 import com.qpay.xcash.ui.theme.NeonAssets
 import com.qpay.xcash.ui.theme.NeonColors
+import com.qpay.xcash.ui.theme.cardBackgroundFor
 
 // 會員卡：頭像 / 等級名稱 / XC ID / Locked 狀態 / 等級進度 / 票券統計
 @Composable
@@ -61,13 +62,7 @@ fun MemberCard(
     val colors = LocalAppColors.current.memberCenter
     val assets = LocalAppAssets.current.memberCenter
     val shape = RoundedCornerShape(20.dp)
-    val backgroundRes = when (tier) {
-        MemberTier.BASIC -> assets.cardBackgroundBasic
-        MemberTier.SILVER -> assets.cardBackgroundSilver
-        MemberTier.GOLD -> assets.cardBackgroundGold
-        MemberTier.PLATINUM -> assets.cardBackgroundPlatinum
-        MemberTier.ELITE -> assets.cardBackgroundElite
-    }
+    val backgroundRes = assets.cardBackgroundFor(tier)
 
     Box(
         modifier = modifier
