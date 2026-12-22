@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -45,38 +46,73 @@ import com.qpay.xcash.ui.theme.LocalAppColors
 import com.qpay.xcash.ui.theme.NeonAssets
 import com.qpay.xcash.ui.theme.NeonColors
 
-// 會員卡：頭像 / 等級名稱 / XC ID / Locked 狀態 / 等級進度
+// 會員卡：頭像 / 等級名稱 / XC ID / Locked 狀態 / 等級進度 / 票券統計
 @Composable
 fun MemberCard(
     tier: MemberTier,
     memberId: String,
     isLocked: Boolean,
+    coupons: Int,
+    vouchers: Int,
+    eTickets: Int,
     modifier: Modifier = Modifier,
     onXpDetailsClick: () -> Unit = {},
 ) {
     val colors = LocalAppColors.current.memberCenter
     val assets = LocalAppAssets.current.memberCenter
     val shape = RoundedCornerShape(20.dp)
+    val backgroundRes = when (tier) {
+        MemberTier.BASIC -> assets.cardBackgroundBasic
+        MemberTier.SILVER -> assets.cardBackgroundSilver
+        MemberTier.GOLD -> assets.cardBackgroundGold
+        MemberTier.PLATINUM -> assets.cardBackgroundPlatinum
+        MemberTier.ELITE -> assets.cardBackgroundElite
+    }
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(colors.cardBackground)
-            .border(1.dp, colors.cardBorder, shape)
+            .then(
+                // 背景圖自帶圓角與外框，只有沒有圖時才由 Compose 繪製
+                if (backgroundRes == null) {
+                    Modifier
+                        .clip(shape)
+                        .background(colors.cardBackground)
+                        .border(1.dp, colors.cardBorder, shape)
+                } else Modifier
+            )
     ) {
-        // 右上角浮水印
-        Icon(
-            painter = painterResource(assets.cardWatermark),
-            contentDescription = null,
-            tint = colors.cardWatermarkTint,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = 20.dp, y = (-10).dp)
-                .size(140.dp)
-        )
+        if (backgroundRes != null) {
+            // 卡片最小高度依圖片比例；內容較高時（如字體放大）卡片跟著長高
+            Spacer(
+                Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(assets.cardBackgroundAspectRatio)
+            )
+            Image(
+                painter = painterResource(backgroundRes),
+                contentDescription = null,
+                contentScale = ContentScale.FillBounds,
+                modifier = Modifier.matchParentSize()
+            )
+        } else {
+            // 右上角浮水印
+            Icon(
+                painter = painterResource(assets.cardWatermark),
+                contentDescription = null,
+                tint = colors.cardWatermarkTint,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 20.dp, y = (-10).dp)
+                    .size(140.dp)
+            )
+        }
 
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .padding(16.dp)
+        ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.Top
@@ -208,6 +244,14 @@ fun MemberCard(
                     )
                 }
             }
+
+            Spacer(Modifier.height(12.dp))
+
+            MemberStatsRow(
+                coupons = coupons,
+                vouchers = vouchers,
+                eTickets = eTickets
+            )
         }
     }
 }
@@ -235,7 +279,7 @@ private fun DashedProgressBar(
 @Composable
 private fun MemberCardPreviewNeon() {
     AppTheme(colors = NeonColors, assets = NeonAssets) {
-        MemberCard(MemberTier.BASIC, "8829031", isLocked = true, modifier = Modifier.padding(16.dp))
+        MemberCard(MemberTier.BASIC, "8829031", isLocked = true, coupons = 0, vouchers = 0, eTickets = 0, modifier = Modifier.padding(16.dp))
     }
 }
 
@@ -243,6 +287,6 @@ private fun MemberCardPreviewNeon() {
 @Composable
 private fun MemberCardPreviewBlackGold() {
     AppTheme(colors = BlackGoldColors, assets = BlackGoldAssets) {
-        MemberCard(MemberTier.BASIC, "8829031", isLocked = true, modifier = Modifier.padding(16.dp))
+        MemberCard(MemberTier.BASIC, "8829031", isLocked = true, coupons = 0, vouchers = 0, eTickets = 0, modifier = Modifier.padding(16.dp))
     }
 }

@@ -20,7 +20,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.qpay.xcash.R
 import com.qpay.xcash.ui.components.SubPageTopBar
 import com.qpay.xcash.ui.membercenter.components.MemberCard
-import com.qpay.xcash.ui.membercenter.components.MemberStatsRow
 import com.qpay.xcash.ui.membercenter.components.MemberTierTabs
 import com.qpay.xcash.ui.membercenter.components.PointsAndCheckInRow
 import com.qpay.xcash.ui.membercenter.components.TierRewardsSection
@@ -87,16 +86,12 @@ private fun MemberCenterContent(
                     tier = uiState.selectedTier,
                     memberId = uiState.memberId,
                     isLocked = uiState.isSelectedTierLocked,
+                    coupons = uiState.coupons,
+                    vouchers = uiState.vouchers,
+                    eTickets = uiState.eTickets,
                     onXpDetailsClick = { /* TODO: XP Details 頁面尚未規劃 */ }
                 )
 
-                Spacer(Modifier.height(12.dp))
-
-                MemberStatsRow(
-                    coupons = uiState.coupons,
-                    vouchers = uiState.vouchers,
-                    eTickets = uiState.eTickets
-                )
 
                 Spacer(Modifier.height(12.dp))
 

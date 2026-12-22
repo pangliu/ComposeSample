@@ -11,7 +11,14 @@ import com.qpay.xcash.R
 
 data class MemberCenterAssets(
     @DrawableRes val memberAvatar: Int,          // 會員卡頭像
-    @DrawableRes val cardWatermark: Int,         // 會員卡右上角鑽石浮水印
+    // 會員卡背景圖（依等級 Tab 切換），圖片本身含圓角 / 外框 / 浮水印；null = 用 MemberCenterColors 的純色底 + cardWatermark
+    @DrawableRes val cardBackgroundBasic: Int?,
+    @DrawableRes val cardBackgroundSilver: Int?,
+    @DrawableRes val cardBackgroundGold: Int?,
+    @DrawableRes val cardBackgroundPlatinum: Int?,
+    @DrawableRes val cardBackgroundElite: Int?,
+    val cardBackgroundAspectRatio: Float,        // 背景圖寬高比（width / height）
+    @DrawableRes val cardWatermark: Int,         // 會員卡右上角鑽石浮水印（僅在沒有背景圖時顯示）
     @DrawableRes val pointsIcon: Int,            // My Points 卡片金幣圖示
     @DrawableRes val checkInIcon: Int,           // Earn X-Coins 卡片日曆打勾圖示
     @DrawableRes val rewardCashVoucherIcon: Int, // 等級權益：Cash Voucher
@@ -26,6 +33,12 @@ data class MemberCenterAssets(
 
 val NeonMemberCenterAssets = MemberCenterAssets(
     memberAvatar = R.drawable.ic_girl,                       // TODO: 替換為正式會員頭像（資源尚未加入 res/drawable）
+    cardBackgroundBasic = null,                              // TODO: 替換為 bg_member_basic（Neon 圖尚未加入）
+    cardBackgroundSilver = null,                             // TODO: 替換為 bg_member_silver
+    cardBackgroundGold = null,                               // TODO: 替換為 bg_member_gold
+    cardBackgroundPlatinum = null,                           // TODO: 替換為 bg_member_platinum
+    cardBackgroundElite = null,                              // TODO: 替換為 bg_member_elite
+    cardBackgroundAspectRatio = 1074f / 816f,
     cardWatermark = R.drawable.ic_crown_black_gold,          // TODO: 替換為 Neon 版鑽石浮水印（資源尚未加入 res/drawable）
     pointsIcon = R.mipmap.ic_balance_coin,                   // TODO: 替換為 Neon 版 My Points 圖示（資源尚未加入）
     checkInIcon = R.drawable.ic_notify_gift,                 // TODO: 替換為日曆打勾圖示（資源尚未加入）
@@ -41,7 +54,13 @@ val NeonMemberCenterAssets = MemberCenterAssets(
 
 val BlackGoldMemberCenterAssets = MemberCenterAssets(
     memberAvatar = R.drawable.ic_friend_female_black_gold,   // TODO: 替換為正式會員頭像（資源尚未加入 res/drawable）
-    cardWatermark = R.drawable.ic_crown_black_gold,          // TODO: 替換為鑽石浮水印（資源尚未加入 res/drawable）
+    cardBackgroundBasic = R.drawable.bg_member_basic_black_gold,
+    cardBackgroundSilver = R.drawable.bg_member_silver_black_gold,
+    cardBackgroundGold = R.drawable.bg_member_gold_black_gold,
+    cardBackgroundPlatinum = R.drawable.bg_member_platinum_black_gold,
+    cardBackgroundElite = R.drawable.bg_member_elite_black_gold,
+    cardBackgroundAspectRatio = 1074f / 816f,
+    cardWatermark = R.drawable.ic_crown_black_gold,          // 背景圖已含浮水印，Black Gold 不會用到
     pointsIcon = R.drawable.ic_balance_coin_black_gold,      // TODO: 替換為 My Points 圖示（資源尚未加入）
     checkInIcon = R.drawable.ic_notify_gift_black_gold,      // TODO: 替換為日曆打勾圖示（資源尚未加入）
     rewardCashVoucherIcon = R.drawable.ic_cash_in_black_gold, // TODO: 替換為 Cash Voucher 圖示（資源尚未加入）

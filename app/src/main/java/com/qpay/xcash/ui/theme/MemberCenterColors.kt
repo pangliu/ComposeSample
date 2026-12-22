@@ -33,7 +33,7 @@ data class MemberCenterColors(
     // ── 統計 ──
     val statValueText: Color,           // 數量
     val statLabelText: Color,           // Coupons / Vouchers / E-Tickets
-    val statDivider: Color,             // 統計格之間分隔線
+    val statBorder: Color,              // 每個統計格自己的外框
 
     // ── My Points / Earn X-Coins 卡片 ──
     val infoCardBackground: Color,      // 卡片底色
@@ -100,7 +100,7 @@ val NeonMemberCenterColors = MemberCenterColors(
 
     statValueText = themeWhite,
     statLabelText = silverGray,
-    statDivider = neonCyan.copy(alpha = 0.2f),
+    statBorder = neonCyan.copy(alpha = 0.4f),
 
     infoCardBackground = twilightNavy,
     infoCardBorder = neonCyan.copy(alpha = 0.5f),
@@ -162,7 +162,7 @@ val BlackGoldMemberCenterColors = MemberCenterColors(
 
     statValueText = themeWhite,
     statLabelText = warmSand,
-    statDivider = antiqueGold.copy(alpha = 0.25f),
+    statBorder = antiqueGold.copy(alpha = 0.4f),
 
     infoCardBackground = charcoalBlack,
     infoCardBorder = antiqueGold.copy(alpha = 0.5f),
