@@ -45,6 +45,7 @@ import com.qpay.xcash.ui.home.update_log.UpdateLogViewModel
 import com.qpay.xcash.ui.login.LoginScreen
 import com.qpay.xcash.ui.login.LoginViewModel
 import com.qpay.xcash.ui.membercenter.MemberCenterScreen
+import com.qpay.xcash.ui.store.StoreScreen
 import com.qpay.xcash.ui.main.MainScreen
 import com.qpay.xcash.ui.home.setting.SettingScreen
 import com.qpay.xcash.ui.profile.edit.ProfileEditScreen
@@ -140,6 +141,7 @@ fun AppNavigation(
                         Routes.GENERAL_TRANSFER -> slideOutHorizontally { -it }
                         Routes.WALLET_TRANSFER -> slideOutHorizontally { -it }
                         Routes.MEMBER_CENTER -> slideOutHorizontally { -it }
+                        Routes.STORE -> slideOutHorizontally { -it }
                         else -> null
                     }
                 },
@@ -166,6 +168,7 @@ fun AppNavigation(
                         Routes.GENERAL_TRANSFER -> slideInHorizontally { -it }
                         Routes.WALLET_TRANSFER -> slideInHorizontally { -it }
                         Routes.MEMBER_CENTER -> slideInHorizontally { -it }
+                        Routes.STORE -> slideInHorizontally { -it }
                         else -> null
                     }
                 }
@@ -358,9 +361,22 @@ fun AppNavigation(
             composable(
                 route = Routes.MEMBER_CENTER,
                 enterTransition = { slideInHorizontally { it } },
+                popExitTransition = { slideOutHorizontally { it } },
+                exitTransition = { slideOutHorizontally { -it } },
+                popEnterTransition = { slideInHorizontally { -it } }
+            ) {
+                MemberCenterScreen(
+                    onBack = { navController.popBackStack() },
+                    onNavigate = { navController.navigate(it) }
+                )
+            }
+
+            composable(
+                route = Routes.STORE,
+                enterTransition = { slideInHorizontally { it } },
                 popExitTransition = { slideOutHorizontally { it } }
             ) {
-                MemberCenterScreen(onBack = { navController.popBackStack() })
+                StoreScreen(onBack = { navController.popBackStack() })
             }
 
             composable(

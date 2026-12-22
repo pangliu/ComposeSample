@@ -72,6 +72,7 @@ data class AppColors(
     val transferResult: TransferResultColors,
     val transferChannel: TransferChannelColors,
     val memberCenter: MemberCenterColors,
+    val store: StoreColors,
 )
 
 val NeonColors = AppColors(
@@ -133,6 +134,7 @@ val NeonColors = AppColors(
     transferResult = NeonTransferResultColors,
     transferChannel = NeonTransferChannelColors,
     memberCenter = NeonMemberCenterColors,
+    store = NeonStoreColors,
 )
 
 val BlackGoldColors = AppColors(
@@ -198,4 +200,5 @@ val BlackGoldColors = AppColors(
     transferResult = BlackGoldTransferResultColors,
     transferChannel = BlackGoldTransferChannelColors,
     memberCenter = BlackGoldMemberCenterColors,
+    store = BlackGoldStoreColors,
 )

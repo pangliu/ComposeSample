@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.qpay.xcash.R
+import com.qpay.xcash.ui.Routes
 import com.qpay.xcash.ui.components.SubPageTopBar
 import com.qpay.xcash.ui.membercenter.components.MemberCard
 import com.qpay.xcash.ui.membercenter.components.MemberTierTabs
@@ -35,6 +36,7 @@ import com.qpay.xcash.ui.theme.NeonColors
 fun MemberCenterScreen(
     viewModel: MemberCenterViewModel = hiltViewModel(),
     onBack: () -> Unit = {},
+    onNavigate: (String) -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -42,6 +44,7 @@ fun MemberCenterScreen(
         uiState = uiState,
         onBack = onBack,
         onTierSelected = viewModel::selectTier,
+        onNavigate = onNavigate,
     )
 }
 
@@ -50,6 +53,7 @@ private fun MemberCenterContent(
     uiState: MemberCenterUiState = MemberCenterUiState(),
     onBack: () -> Unit = {},
     onTierSelected: (MemberTier) -> Unit = {},
+    onNavigate: (String) -> Unit = {},
 ) {
     val colors = LocalAppColors.current
 
@@ -99,7 +103,7 @@ private fun MemberCenterContent(
                     xCoins = uiState.xCoins,
                     xCoinsExpiring = uiState.xCoinsExpiring,
                     xCoinsExpireDate = uiState.xCoinsExpireDate,
-                    onStoreClick = { /* TODO: X-Cash Store 頁面尚未規劃 */ },
+                    onStoreClick = { onNavigate(Routes.STORE) },
                     onCheckInClick = { /* TODO: Daily Check-in 頁面尚未規劃 */ }
                 )
 

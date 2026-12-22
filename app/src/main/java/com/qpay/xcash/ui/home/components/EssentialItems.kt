@@ -44,10 +44,10 @@ val allEssentialItems = listOf(
     EssentialItem(iconVector = null, label = "Bank Transfer", iconRes = R.mipmap.ic_essent_bank_transfer, useOriginalColor = false),
     EssentialItem(iconVector = null, label = "Govt. Records", iconRes = R.mipmap.ic_essent_govt_records, useOriginalColor = false),
     // TODO: Vip / Rewards / Store 正式 icon 尚未提供，先用 Material icon 占位；
-    //       出圖後改為 iconVector = null, iconRes = R.mipmap.ic_essent_xxx。頁面尚未規劃，故 route = null
+    //       出圖後改為 iconVector = null, iconRes = R.mipmap.ic_essent_xxx。Vip / Rewards 頁面尚未規劃，故 route = null
     EssentialItem(iconVector = Icons.Default.WorkspacePremium, label = "Vip"),
     EssentialItem(iconVector = Icons.Default.CardGiftcard, label = "Rewards"),
-    EssentialItem(iconVector = Icons.Default.Storefront, label = "Store"),
+    EssentialItem(iconVector = Icons.Default.Storefront, label = "Store", route = Routes.STORE),
     EssentialItem(iconVector = null, label = "Transfer Invitation", iconRes = R.mipmap.ic_essent_transfer_invitation, useOriginalColor = false),
     EssentialItem(iconVector = null, label = "Buy Load", iconRes = R.mipmap.ic_essent_buy_load, useOriginalColor = false),
     EssentialItem(iconVector = null, label = "Gaming Pins", iconRes = R.mipmap.ic_essent_gameing_pins, useOriginalColor = false),
