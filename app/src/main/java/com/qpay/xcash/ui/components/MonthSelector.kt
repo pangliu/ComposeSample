@@ -1,4 +1,4 @@
-package com.qpay.xcash.ui.store.pointhistory.components
+package com.qpay.xcash.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,10 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.qpay.xcash.R
 import com.qpay.xcash.ui.theme.AppTheme
-import com.qpay.xcash.ui.theme.BlackGoldAssets
 import com.qpay.xcash.ui.theme.BlackGoldColors
 import com.qpay.xcash.ui.theme.LocalAppColors
-import com.qpay.xcash.ui.theme.NeonAssets
 import com.qpay.xcash.ui.theme.NeonColors
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -49,7 +47,7 @@ fun MonthSelector(
     onPrevious: () -> Unit = {},
     onNext: () -> Unit = {},
 ) {
-    val colors = LocalAppColors.current.pointHistory
+    val colors = LocalAppColors.current.history
 
     Row(
         modifier = modifier
@@ -62,7 +60,7 @@ fun MonthSelector(
     ) {
         MonthArrow(
             icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-            description = stringResource(R.string.point_history_previous_month_desc),
+            description = stringResource(R.string.history_previous_month_desc),
             onClick = onPrevious
         )
         Text(
@@ -75,7 +73,7 @@ fun MonthSelector(
         )
         MonthArrow(
             icon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            description = stringResource(R.string.point_history_next_month_desc),
+            description = stringResource(R.string.history_next_month_desc),
             enabled = canGoNext,
             onClick = onNext
         )
@@ -89,7 +87,7 @@ private fun MonthArrow(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    val colors = LocalAppColors.current.pointHistory
+    val colors = LocalAppColors.current.history
     Icon(
         imageVector = icon,
         contentDescription = description,
@@ -108,7 +106,7 @@ private fun MonthArrow(
 @Preview(name = "Neon", showBackground = true, backgroundColor = 0xFF030F1B)
 @Composable
 private fun MonthSelectorPreviewNeon() {
-    AppTheme(colors = NeonColors, assets = NeonAssets) {
+    AppTheme(colors = NeonColors) {
         MonthSelector(YearMonth.of(2026, 11), canGoNext = true)
     }
 }
@@ -116,7 +114,7 @@ private fun MonthSelectorPreviewNeon() {
 @Preview(name = "Black Gold", showBackground = true, backgroundColor = 0xFF050505)
 @Composable
 private fun MonthSelectorPreviewBlackGold() {
-    AppTheme(colors = BlackGoldColors, assets = BlackGoldAssets) {
+    AppTheme(colors = BlackGoldColors) {
         MonthSelector(YearMonth.of(2026, 11), canGoNext = true)
     }
 }

@@ -75,6 +75,7 @@ data class AppColors(
     val store: StoreColors,
     val rewards: RewardsColors,
     val pointHistory: PointHistoryColors,
+    val history: HistoryColors,
 )
 
 val NeonColors = AppColors(
@@ -139,6 +140,7 @@ val NeonColors = AppColors(
     store = NeonStoreColors,
     rewards = NeonRewardsColors,
     pointHistory = NeonPointHistoryColors,
+    history = NeonHistoryColors,
 )
 
 val BlackGoldColors = AppColors(
@@ -207,4 +209,5 @@ val BlackGoldColors = AppColors(
     store = BlackGoldStoreColors,
     rewards = BlackGoldRewardsColors,
     pointHistory = BlackGoldPointHistoryColors,
+    history = BlackGoldHistoryColors,
 )

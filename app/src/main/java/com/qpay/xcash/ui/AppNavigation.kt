@@ -48,6 +48,8 @@ import com.qpay.xcash.ui.membercenter.MemberCenterScreen
 import com.qpay.xcash.ui.store.StoreScreen
 import com.qpay.xcash.ui.store.pointhistory.PointHistoryScreen
 import com.qpay.xcash.ui.rewards.RewardsScreen
+import com.qpay.xcash.ui.rewards.RewardsViewModel
+import com.qpay.xcash.ui.rewards.history.RewardsHistoryScreen
 import com.qpay.xcash.ui.main.MainScreen
 import com.qpay.xcash.ui.home.setting.SettingScreen
 import com.qpay.xcash.ui.profile.edit.ProfileEditScreen
@@ -396,12 +398,41 @@ fun AppNavigation(
                 PointHistoryScreen(onBack = { navController.popBackStack() })
             }
 
-            composable(
-                route = Routes.REWARDS,
-                enterTransition = { slideInHorizontally { it } },
-                popExitTransition = { slideOutHorizontally { it } }
+            // RewardsViewModel scope 到 REWARDS_FLOW，RewardsScreen 與 RewardsHistoryScreen 共用同一個 instance
+            navigation(
+                startDestination = Routes.REWARDS,
+                route = Routes.REWARDS_FLOW
             ) {
-                RewardsScreen(onBack = { navController.popBackStack() })
+                composable(
+                    route = Routes.REWARDS,
+                    enterTransition = { slideInHorizontally { it } },
+                    popExitTransition = { slideOutHorizontally { it } },
+                    exitTransition = { slideOutHorizontally { -it } },
+                    popEnterTransition = { slideInHorizontally { -it } }
+                ) { backStackEntry ->
+                    val flowEntry = remember(backStackEntry) {
+                        navController.getBackStackEntry(Routes.REWARDS_FLOW)
+                    }
+                    RewardsScreen(
+                        viewModel = hiltViewModel<RewardsViewModel>(flowEntry),
+                        onBack = { navController.popBackStack() },
+                        onNavigate = { navController.navigate(it) }
+                    )
+                }
+
+                composable(
+                    route = Routes.REWARDS_HISTORY,
+                    enterTransition = { slideInHorizontally { it } },
+                    popExitTransition = { slideOutHorizontally { it } }
+                ) { backStackEntry ->
+                    val flowEntry = remember(backStackEntry) {
+                        navController.getBackStackEntry(Routes.REWARDS_FLOW)
+                    }
+                    RewardsHistoryScreen(
+                        rewardsViewModel = hiltViewModel<RewardsViewModel>(flowEntry),
+                        onBack = { navController.popBackStack() }
+                    )
+                }
             }
 
             composable(

@@ -2,16 +2,12 @@ package com.qpay.xcash.ui.store.pointhistory.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
@@ -25,8 +21,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.qpay.xcash.ui.components.HistoryRecordRow
+import com.qpay.xcash.ui.components.HistoryRecordType
 import com.qpay.xcash.ui.store.pointhistory.PointRecord
-import com.qpay.xcash.ui.store.pointhistory.PointRecordType
 import com.qpay.xcash.ui.theme.AppTheme
 import com.qpay.xcash.ui.theme.BlackGoldAssets
 import com.qpay.xcash.ui.theme.BlackGoldColors
@@ -34,10 +31,6 @@ import com.qpay.xcash.ui.theme.LocalAppColors
 import com.qpay.xcash.ui.theme.NeonAssets
 import com.qpay.xcash.ui.theme.NeonColors
 import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.util.Locale
-
-private val dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm", Locale.US)
 
 // 一筆點數紀錄：標題 + 時間，右側 X 幣徽章 + 增減數量
 @Composable
@@ -48,28 +41,7 @@ fun PointRecordRow(
     val colors = LocalAppColors.current.pointHistory
     val isEarned = record.amount > 0
 
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(colors.recordBackground)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = record.title,
-                color = colors.recordTitleText,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium
-            )
-            Text(
-                text = record.dateTime.format(dateTimeFormatter),
-                color = colors.recordDateText,
-                fontSize = 10.sp,
-                modifier = Modifier.padding(top = 2.dp)
-            )
-        }
+    HistoryRecordRow(title = record.title, dateTime = record.dateTime, modifier = modifier) {
         Spacer(Modifier.width(8.dp))
         Box(
             modifier = Modifier
@@ -102,7 +74,7 @@ fun PointRecordRow(
 private fun PointRecordRowPreviewNeon() {
     AppTheme(colors = NeonColors, assets = NeonAssets) {
         PointRecordRow(
-            PointRecord(1, "Daily Check-in Bonus", LocalDateTime.of(2026, 11, 26, 9, 12), 10, PointRecordType.EARNED),
+            PointRecord(1, "Daily Check-in Bonus", LocalDateTime.of(2026, 11, 26, 9, 12), 10, HistoryRecordType.EARNED),
             Modifier.padding(16.dp)
         )
     }
@@ -113,7 +85,7 @@ private fun PointRecordRowPreviewNeon() {
 private fun PointRecordRowPreviewBlackGold() {
     AppTheme(colors = BlackGoldColors, assets = BlackGoldAssets) {
         PointRecordRow(
-            PointRecord(1, "Daily Check-in Bonus", LocalDateTime.of(2026, 11, 26, 9, 12), 10, PointRecordType.EARNED),
+            PointRecord(1, "Daily Check-in Bonus", LocalDateTime.of(2026, 11, 26, 9, 12), 10, HistoryRecordType.EARNED),
             Modifier.padding(16.dp)
         )
     }

@@ -1,5 +1,6 @@
-package com.qpay.xcash.ui.store.pointhistory.components
+package com.qpay.xcash.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -30,22 +31,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.qpay.xcash.R
 import com.qpay.xcash.ui.theme.AppTheme
-import com.qpay.xcash.ui.theme.BlackGoldAssets
 import com.qpay.xcash.ui.theme.BlackGoldColors
-import com.qpay.xcash.ui.theme.LocalAppAssets
 import com.qpay.xcash.ui.theme.LocalAppColors
-import com.qpay.xcash.ui.theme.NeonAssets
 import com.qpay.xcash.ui.theme.NeonColors
 
-// 該月份 / 分頁沒有任何紀錄
+// 該月份 / 分頁沒有任何紀錄（Point History / Rewards History 共用）
 @Composable
-fun PointHistoryEmpty(
+fun HistoryEmptyState(
+    @DrawableRes iconRes: Int,
+    title: String,
+    message: String,
+    primaryButtonText: String,
     modifier: Modifier = Modifier,
-    onEarnPointsClick: () -> Unit = {},
-    onExploreRewardsClick: () -> Unit = {},
+    onPrimaryClick: () -> Unit = {},
+    onExploreClick: () -> Unit = {},
 ) {
-    val colors = LocalAppColors.current.pointHistory
-    val assets = LocalAppAssets.current.pointHistory
+    val colors = LocalAppColors.current.history
 
     Column(
         modifier = modifier,
@@ -60,21 +61,21 @@ fun PointHistoryEmpty(
             contentAlignment = Alignment.Center
         ) {
             Image(
-                painter = painterResource(assets.coinIcon),
+                painter = painterResource(iconRes),
                 contentDescription = null,
                 modifier = Modifier.size(32.dp)
             )
         }
         Spacer(Modifier.height(20.dp))
         Text(
-            text = stringResource(R.string.point_history_empty_title),
+            text = title,
             color = colors.emptyTitleText,
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
         Text(
-            text = stringResource(R.string.point_history_empty_message),
+            text = message,
             color = colors.emptyMessageText,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
@@ -82,19 +83,19 @@ fun PointHistoryEmpty(
         )
         Spacer(Modifier.height(48.dp))
         EmptyButton(
-            text = stringResource(R.string.point_history_go_earn),
+            text = primaryButtonText,
             fill = colors.primaryButtonFill,
             textColor = colors.primaryButtonText,
-            onClick = onEarnPointsClick
+            onClick = onPrimaryClick
         )
         Spacer(Modifier.height(10.dp))
         EmptyButton(
-            text = stringResource(R.string.point_history_explore),
+            text = stringResource(R.string.history_explore),
             fill = Brush.linearGradient(
                 listOf(colors.secondaryButtonBackground, colors.secondaryButtonBackground)
             ),
             textColor = colors.secondaryButtonText,
-            onClick = onExploreRewardsClick
+            onClick = onExploreClick
         )
         Spacer(Modifier.height(24.dp))
     }
@@ -129,16 +130,28 @@ private fun EmptyButton(
 
 @Preview(name = "Neon", showBackground = true, backgroundColor = 0xFF030F1B)
 @Composable
-private fun PointHistoryEmptyPreviewNeon() {
-    AppTheme(colors = NeonColors, assets = NeonAssets) {
-        PointHistoryEmpty(Modifier.fillMaxWidth().padding(16.dp))
+private fun HistoryEmptyStatePreviewNeon() {
+    AppTheme(colors = NeonColors) {
+        HistoryEmptyState(
+            iconRes = R.mipmap.ic_balance_coin,
+            title = "No Rewards This Month",
+            message = "Your rewards history will appear here.",
+            primaryButtonText = "Go Earn Rewards",
+            modifier = Modifier.fillMaxWidth().padding(16.dp)
+        )
     }
 }
 
 @Preview(name = "Black Gold", showBackground = true, backgroundColor = 0xFF050505)
 @Composable
-private fun PointHistoryEmptyPreviewBlackGold() {
-    AppTheme(colors = BlackGoldColors, assets = BlackGoldAssets) {
-        PointHistoryEmpty(Modifier.fillMaxWidth().padding(16.dp))
+private fun HistoryEmptyStatePreviewBlackGold() {
+    AppTheme(colors = BlackGoldColors) {
+        HistoryEmptyState(
+            iconRes = R.mipmap.ic_balance_coin,
+            title = "No Rewards This Month",
+            message = "Your rewards history will appear here.",
+            primaryButtonText = "Go Earn Rewards",
+            modifier = Modifier.fillMaxWidth().padding(16.dp)
+        )
     }
 }

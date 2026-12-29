@@ -1,4 +1,4 @@
-package com.qpay.xcash.ui.store.pointhistory.components
+package com.qpay.xcash.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,24 +24,33 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.qpay.xcash.R
-import com.qpay.xcash.ui.store.pointhistory.PointHistoryTab
 import com.qpay.xcash.ui.theme.AppTheme
-import com.qpay.xcash.ui.theme.BlackGoldAssets
 import com.qpay.xcash.ui.theme.BlackGoldColors
 import com.qpay.xcash.ui.theme.LocalAppColors
-import com.qpay.xcash.ui.theme.NeonAssets
 import com.qpay.xcash.ui.theme.NeonColors
 
+enum class HistoryRecordType { EARNED, USED, EXPIRED }
+
+// 歷史紀錄分頁；type = null 表示不過濾（All）
+enum class HistoryTab(val type: HistoryRecordType?) {
+    ALL(null),
+    EARNED(HistoryRecordType.EARNED),
+    USED(HistoryRecordType.USED),
+    EXPIRED(HistoryRecordType.EXPIRED);
+
+    fun accepts(recordType: HistoryRecordType): Boolean = type == null || type == recordType
+}
+
 @Composable
-fun PointHistoryTabRow(
-    selected: PointHistoryTab,
+fun HistoryTabRow(
+    selected: HistoryTab,
     modifier: Modifier = Modifier,
-    onSelected: (PointHistoryTab) -> Unit = {},
+    onSelected: (HistoryTab) -> Unit = {},
 ) {
-    val colors = LocalAppColors.current.pointHistory
+    val colors = LocalAppColors.current.history
 
     Row(modifier = modifier.fillMaxWidth()) {
-        PointHistoryTab.entries.forEach { tab ->
+        HistoryTab.entries.forEach { tab ->
             val isSelected = tab == selected
             Column(
                 modifier = Modifier
@@ -56,10 +65,10 @@ fun PointHistoryTabRow(
                 Text(
                     text = stringResource(
                         when (tab) {
-                            PointHistoryTab.ALL -> R.string.point_history_tab_all
-                            PointHistoryTab.EARNED -> R.string.point_history_tab_earned
-                            PointHistoryTab.USED -> R.string.point_history_tab_used
-                            PointHistoryTab.EXPIRED -> R.string.point_history_tab_expired
+                            HistoryTab.ALL -> R.string.history_tab_all
+                            HistoryTab.EARNED -> R.string.history_tab_earned
+                            HistoryTab.USED -> R.string.history_tab_used
+                            HistoryTab.EXPIRED -> R.string.history_tab_expired
                         }
                     ),
                     color = if (isSelected) colors.tabSelectedText else colors.tabUnselectedText,
@@ -81,16 +90,16 @@ fun PointHistoryTabRow(
 
 @Preview(name = "Neon", showBackground = true, backgroundColor = 0xFF030F1B)
 @Composable
-private fun PointHistoryTabRowPreviewNeon() {
-    AppTheme(colors = NeonColors, assets = NeonAssets) {
-        PointHistoryTabRow(PointHistoryTab.ALL)
+private fun HistoryTabRowPreviewNeon() {
+    AppTheme(colors = NeonColors) {
+        HistoryTabRow(HistoryTab.ALL)
     }
 }
 
 @Preview(name = "Black Gold", showBackground = true, backgroundColor = 0xFF050505)
 @Composable
-private fun PointHistoryTabRowPreviewBlackGold() {
-    AppTheme(colors = BlackGoldColors, assets = BlackGoldAssets) {
-        PointHistoryTabRow(PointHistoryTab.ALL)
+private fun HistoryTabRowPreviewBlackGold() {
+    AppTheme(colors = BlackGoldColors) {
+        HistoryTabRow(HistoryTab.ALL)
     }
 }

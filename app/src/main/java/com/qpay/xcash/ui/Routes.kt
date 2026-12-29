@@ -32,6 +32,10 @@ object Routes {
     const val MEMBER_CENTER = "member_center"
     const val STORE = "store"
     const val POINT_HISTORY = "point_history"
+    const val REWARDS_HISTORY = "rewards_history"
+
+    // Rewards flow（RewardsViewModel scope 到 REWARDS_FLOW，REWARDS 為 flow 入口）
+    const val REWARDS_FLOW = "rewards_flow"
     const val REWARDS = "rewards"
 
     // Transfer sub-pages

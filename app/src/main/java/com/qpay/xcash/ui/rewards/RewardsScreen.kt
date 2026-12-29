@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.qpay.xcash.R
+import com.qpay.xcash.ui.Routes
 import com.qpay.xcash.ui.components.SubPageTopBar
 import com.qpay.xcash.ui.rewards.components.RewardTicketList
 import com.qpay.xcash.ui.rewards.components.RewardsMemberCard
@@ -33,6 +34,7 @@ import com.qpay.xcash.ui.theme.NeonColors
 fun RewardsScreen(
     viewModel: RewardsViewModel = hiltViewModel(),
     onBack: () -> Unit = {},
+    onNavigate: (String) -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -40,15 +42,17 @@ fun RewardsScreen(
         uiState = uiState,
         onBack = onBack,
         onTabSelected = viewModel::selectTab,
+        onViewHistoryClick = { onNavigate(Routes.REWARDS_HISTORY) },
     )
 }
 
-// TODO: View History / Use 目標頁面與 API 尚未規劃，暫不處理點擊
+// TODO: Use 目標頁面與 API 尚未規劃，暫不處理點擊
 @Composable
 private fun RewardsContent(
     uiState: RewardsUiState = RewardsUiState(),
     onBack: () -> Unit = {},
     onTabSelected: (RewardsTab) -> Unit = {},
+    onViewHistoryClick: () -> Unit = {},
 ) {
     val colors = LocalAppColors.current
 
@@ -79,7 +83,8 @@ private fun RewardsContent(
                     memberId = uiState.memberId,
                     coupons = uiState.couponCount,
                     vouchers = uiState.voucherCount,
-                    eTickets = uiState.eTicketCount
+                    eTickets = uiState.eTicketCount,
+                    onViewHistoryClick = onViewHistoryClick
                 )
 
                 Spacer(Modifier.height(16.dp))

@@ -790,14 +790,22 @@
     <!-- PointHistoryScreen -->
     <string name="point_history_title">Point History</string>
     <string name="point_history_rate">1 X-Coins = 1₱</string>
-    <string name="point_history_tab_all">All</string>
-    <string name="point_history_tab_earned">Earned</string>
-    <string name="point_history_tab_used">Used</string>
-    <string name="point_history_tab_expired">Expired</string>
-    <string name="point_history_previous_month_desc">Previous month</string>
-    <string name="point_history_next_month_desc">Next month</string>
     <string name="point_history_empty_title">No Point This Month</string>
     <string name="point_history_empty_message">Your points history will appear here.</string>
     <string name="point_history_go_earn">Go Earn Points</string>
-    <string name="point_history_explore">Explore Voucher Rewards</string>
+
+    <!-- 共用：歷史紀錄元件（PointHistory / RewardsHistory） -->
+    <string name="history_tab_all">All</string>
+    <string name="history_tab_earned">Earned</string>
+    <string name="history_tab_used">Used</string>
+    <string name="history_tab_expired">Expired</string>
+    <string name="history_previous_month_desc">Previous month</string>
+    <string name="history_next_month_desc">Next month</string>
+    <string name="history_explore">Explore Voucher Rewards</string>
+
+    <!-- RewardsHistoryScreen -->
+    <string name="rewards_history_title">My Rewards History</string>
+    <string name="rewards_history_empty_title">No Rewards This Month</string>
+    <string name="rewards_history_empty_message">Your rewards history will appear here.</string>
+    <string name="rewards_history_go_earn">Go Earn Rewards</string>
 </resources>

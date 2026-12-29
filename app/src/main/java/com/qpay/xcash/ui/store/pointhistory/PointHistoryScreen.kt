@@ -22,15 +22,18 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.qpay.xcash.R
+import com.qpay.xcash.ui.components.HistoryEmptyState
+import com.qpay.xcash.ui.components.HistoryRecordType
+import com.qpay.xcash.ui.components.HistoryTab
+import com.qpay.xcash.ui.components.HistoryTabRow
+import com.qpay.xcash.ui.components.MonthSelector
 import com.qpay.xcash.ui.components.SubPageTopBar
-import com.qpay.xcash.ui.store.pointhistory.components.MonthSelector
 import com.qpay.xcash.ui.store.pointhistory.components.PointBalanceCard
-import com.qpay.xcash.ui.store.pointhistory.components.PointHistoryEmpty
-import com.qpay.xcash.ui.store.pointhistory.components.PointHistoryTabRow
 import com.qpay.xcash.ui.store.pointhistory.components.PointRecordRow
 import com.qpay.xcash.ui.theme.AppTheme
 import com.qpay.xcash.ui.theme.BlackGoldAssets
 import com.qpay.xcash.ui.theme.BlackGoldColors
+import com.qpay.xcash.ui.theme.LocalAppAssets
 import com.qpay.xcash.ui.theme.LocalAppColors
 import com.qpay.xcash.ui.theme.NeonAssets
 import com.qpay.xcash.ui.theme.NeonColors
@@ -58,7 +61,7 @@ fun PointHistoryScreen(
 private fun PointHistoryContent(
     uiState: PointHistoryUiState = PointHistoryUiState(),
     onBack: () -> Unit = {},
-    onTabSelected: (PointHistoryTab) -> Unit = {},
+    onTabSelected: (HistoryTab) -> Unit = {},
     onPreviousMonth: () -> Unit = {},
     onNextMonth: () -> Unit = {},
 ) {
@@ -82,7 +85,7 @@ private fun PointHistoryContent(
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
                 PointBalanceCard(balance = uiState.balance)
                 Spacer(Modifier.height(14.dp))
-                PointHistoryTabRow(selected = uiState.selectedTab, onSelected = onTabSelected)
+                HistoryTabRow(selected = uiState.selectedTab, onSelected = onTabSelected)
                 Spacer(Modifier.height(12.dp))
                 MonthSelector(
                     month = uiState.selectedMonth,
@@ -98,7 +101,11 @@ private fun PointHistoryContent(
                 .fillMaxWidth()
                 .weight(1f)
             if (records.isEmpty()) {
-                PointHistoryEmpty(
+                HistoryEmptyState(
+                    iconRes = LocalAppAssets.current.pointHistory.coinIcon,
+                    title = stringResource(R.string.point_history_empty_title),
+                    message = stringResource(R.string.point_history_empty_message),
+                    primaryButtonText = stringResource(R.string.point_history_go_earn),
                     modifier = contentModifier
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = 16.dp)
@@ -122,9 +129,9 @@ private val previewUiState = PointHistoryUiState(
     balance = 1280,
     selectedMonth = YearMonth.of(2026, 11),
     records = listOf(
-        PointRecord(1, "Points Discount", LocalDateTime.of(2026, 11, 28, 19, 30), -110, PointRecordType.USED),
-        PointRecord(2, "Daily Check-in Bonus", LocalDateTime.of(2026, 11, 26, 9, 12), 10, PointRecordType.EARNED),
-        PointRecord(3, "Points Expired", LocalDateTime.of(2026, 11, 15, 19, 30), -110, PointRecordType.EXPIRED),
+        PointRecord(1, "Points Discount", LocalDateTime.of(2026, 11, 28, 19, 30), -110, HistoryRecordType.USED),
+        PointRecord(2, "Daily Check-in Bonus", LocalDateTime.of(2026, 11, 26, 9, 12), 10, HistoryRecordType.EARNED),
+        PointRecord(3, "Points Expired", LocalDateTime.of(2026, 11, 15, 19, 30), -110, HistoryRecordType.EXPIRED),
     )
 )
 
